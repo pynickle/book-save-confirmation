@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "book_save_confirmation",
+  "version": "${version}",
+  "name": "Book Save Confirmation",
+  "description": "Prompts before closing a modified book without saving.",
+  "authors": [
+    "ENC_Euphony"
+  ],
+  "contact": {
+    "homepage": ""
+  },
+  "license": "MIT",
+  "icon": "assets/book_save_confirmation/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.euphony.book_save_confirmation.fabric.BookSaveConfirmationFabric"
+    ],
+    "client": [
+      "com.euphony.book_save_confirmation.fabric.client.BookSaveConfirmationFabricClient"
+    ]
+  },
+  "mixins": [
+    "book_save_confirmation.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18",
+    "minecraft": "~26.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

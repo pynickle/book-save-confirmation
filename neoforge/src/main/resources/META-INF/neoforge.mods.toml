@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+#issueTrackerURL = ""
+license = "MIT"
+
+[[mods]]
+modId = "book_save_confirmation"
+version = "${version}"
+displayName = "Book Save Confirmation"
+authors = "ENC_Euphony"
+description = '''
+Prompts before closing a modified book without saving.
+'''
+logoFile = "icon.png"
+
+[[dependencies.book_save_confirmation]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.book_save_confirmation]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+
+[[mixins]]
+config = "book_save_confirmation.mixins.json"

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.euphony.book_save_confirmation.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "BookEditScreenMixin",
+    "MultiLineEditBoxMixin"
+  ],
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
