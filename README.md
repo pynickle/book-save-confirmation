@@ -13,7 +13,7 @@ Install the JAR for your Minecraft version and loader on the client. Fabric also
 
 | Minecraft | Branch | Java | Gradle | Loaders |
 | --- | --- | --- | --- | --- |
-| 26.4 | master | 25 | 9.9.3 | Fabric, NeoForge |
+| 26.4, 26.4.1 | master | 25 | 9.9.3 | Fabric, NeoForge |
 | 26.1.2 | mc-26.1.2 | 25 | 9.9.3 | Fabric, NeoForge |
 | 1.21.1 | mc-1.21.1 | 21 | 8.14.8 | Fabric, NeoForge |
 

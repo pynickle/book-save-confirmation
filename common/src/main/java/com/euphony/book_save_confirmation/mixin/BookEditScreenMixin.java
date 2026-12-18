@@ -35,8 +35,8 @@ public abstract class BookEditScreenMixin extends Screen {
     @Override
     public void onClose() {
         if (BookPages.hasUnsavedChanges(this.book_save_confirmation$initialPages, this.pages)) {
-            this.minecraft.setScreen(new ConfirmScreen(response -> {
-                this.minecraft.setScreen(response ? null : this);
+            this.minecraft.gui.setScreen(new ConfirmScreen(response -> {
+                this.minecraft.gui.setScreen(response ? null : this);
             }, Component.translatable("message.book_save_confirmation.book_save.title"),
                     Component.translatable("message.book_save_confirmation.book_save.question")));
         } else {

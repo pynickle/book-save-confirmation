@@ -3,19 +3,10 @@ architectury {
     fabric()
 }
 
-loom {
-    mods {
-        book_save_confirmation {
-            sourceSet sourceSets.main
-            sourceSet 'main', dependencies.project(path: ':common')
-        }
-    }
-}
-
 configurations.developmentFabric.extendsFrom configurations.common
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
     bundledCommon(project(path: ':common', configuration: 'transformProductionFabric')) { transitive = false }
 }
