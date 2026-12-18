@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[2,)"
-#issueTrackerURL = ""
-license = "MIT"
+issueTrackerURL = "https://github.com/pynickle/book-save-confirmation/issues"
+license = "AGPL-3.0-only"
 
 [[mods]]
 modId = "book_save_confirmation"
@@ -16,17 +16,16 @@ logoFile = "icon.png"
 [[dependencies.book_save_confirmation]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "[26.1.2,)"
 ordering = "NONE"
-side = "BOTH"
+side = "CLIENT"
 
 [[dependencies.book_save_confirmation]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "[26.1.2]"
 ordering = "NONE"
-side = "BOTH"
-
+side = "CLIENT"
 
 [[mixins]]
 config = "book_save_confirmation.mixins.json"

@@ -1,32 +1,92 @@
 {
   "branches": [
-    "master"
+    "mc-26.1.2"
   ],
   "plugins": [
-    "@semantic-release/commit-analyzer",
+    [
+      "@semantic-release/commit-analyzer",
+      {
+        "preset": "conventionalcommits",
+        "parserOpts": {
+          "noteKeywords": [
+            "BREAKING CHANGE",
+            "BREAKING CHANGES",
+            "BREAKING"
+          ]
+        },
+        "releaseRules": [
+          {
+            "type": "ref",
+            "release": "patch"
+          },
+          {
+            "type": "style",
+            "release": "patch"
+          },
+          {
+            "type": "imp",
+            "release": "patch"
+          }
+        ]
+      }
+    ],
     [
       "@semantic-release/release-notes-generator",
       {
         "preset": "conventionalcommits",
         "presetConfig": {
           "types": [
-            { "type": "feat", "section": "✨ Features" },
-            { "type": "fix", "section": "🐛 Bug Fixes" },
-            { "type": "docs", "section": "📚 Documentation" },
-            { "type": "style", "section": "💄 Style Improvements" },
-            { "type": "ref", "section": "♻️ Code Refactoring" },
-            { "type": "perf", "section": "⚡ Performance Improvements" },
-            { "type": "test", "section": "✅ Tests" },
-            { "type": "build", "section": "📦 Build System" },
-            { "type": "ci", "section": "👷 CI/CD" },
-            { "type": "chore", "section": "🔧 Miscellaneous Changes" },
-            { "type": "imp", "section": "🚀 Improvements" }
+            {
+              "type": "feat",
+              "section": "✨ Features"
+            },
+            {
+              "type": "fix",
+              "section": "🐛 Bug Fixes"
+            },
+            {
+              "type": "docs",
+              "section": "📚 Documentation"
+            },
+            {
+              "type": "style",
+              "section": "💄 Style Improvements"
+            },
+            {
+              "type": "ref",
+              "section": "♻️ Code Refactoring"
+            },
+            {
+              "type": "perf",
+              "section": "⚡ Performance Improvements"
+            },
+            {
+              "type": "test",
+              "section": "✅ Tests"
+            },
+            {
+              "type": "build",
+              "section": "📦 Build System"
+            },
+            {
+              "type": "ci",
+              "section": "👷 CI/CD"
+            },
+            {
+              "type": "chore",
+              "section": "🔧 Miscellaneous Changes"
+            },
+            {
+              "type": "imp",
+              "section": "🚀 Improvements"
+            }
           ]
         },
         "parserOpts": {
           "noteKeywords": [
             "BREAKING CHANGE",
-            "BREAKING CHANGES"
+            "BREAKING CHANGES",
+            "BREAKING"
           ]
         }
       }
@@ -34,7 +94,7 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "./gradlew :fabric:build -Pmod_version=${nextRelease.version} && ./gradlew :neoforge:build -Pmod_version=${nextRelease.version}"
+        "prepareCmd": "./gradlew :fabric:build :neoforge:build -Pmod_version=${nextRelease.version}"
       }
     ],
     "@semantic-release/changelog",
@@ -51,11 +111,10 @@
       "semantic-release-minecraft",
       {
         "game_versions": [
-          "26.1",
-          "26.1.1"
+          "26.1.2"
         ],
         "mod_loaders": "${ loader }",
-        "display_name": "[${ name } 26.1] ${ nextRelease.version }",
+        "display_name": "[${ name } 26.1.2] ${ nextRelease.version }",
         "glob": "${ loader }/build/libs/book_save_confirmation-${ nextRelease.version }.jar",
         "strategies": [
           {
@@ -74,24 +133,11 @@
         },
         "modrinth": {
           "project_id": "R23gn1yi",
-          "version_number": "${ nextRelease.version }+${ loader }"
+          "environment": "client_only",
+          "version_number": "${ nextRelease.version }+mc26.1.2-${ loader }"
         }
       }
     ]
   ],
-  "preset": "conventionalcommits",
-  "releaseRules": [
-    {
-      "type": "ref",
-      "release": "patch"
-    },
-    {
-      "type": "style",
-      "release": "patch"
-    },
-    {
-      "type": "imp",
-      "release": "patch"
-    }
-  ]
+  "tagFormat": "v${version}"
 }

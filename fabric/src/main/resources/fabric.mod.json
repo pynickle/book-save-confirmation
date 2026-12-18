@@ -8,11 +8,12 @@
     "ENC_Euphony"
   ],
   "contact": {
-    "homepage": ""
+    "homepage": "https://modrinth.com/mod/book-save-confirmation",
+    "sources": "https://github.com/pynickle/book-save-confirmation"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "icon": "assets/book_save_confirmation/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "main": [
       "com.euphony.book_save_confirmation.fabric.BookSaveConfirmationFabric"
@@ -25,9 +26,9 @@
     "book_save_confirmation.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.18",
-    "minecraft": "~26.1",
-    "java": ">=21",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.1.2",
+    "java": ">=25",
     "fabric-api": "*"
   }
 }

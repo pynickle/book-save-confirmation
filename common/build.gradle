@@ -1,47 +1,10 @@
-plugins {
-    id "com.gradleup.shadow" version "9.4.0"
-}
-
-configurations {
-    shadowCommon
-}
+architectury { common rootProject.enabled_platforms.split(',') }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${rootProject.architectury.minecraft}"
-
-    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-architectury {
-    common("fabric", "neoforge")
-}
-
-
-jar {
-    archiveClassifier = "raw"
-}
-
-java {
-    withSourcesJar()
-}
-
-shadowJar {
-    dependsOn(jar)
-    mainSpec.sourcePaths.clear()
-    from(zipTree(jar.archiveFile))
-
-    configurations = [project.configurations.shadowCommon]
-    archiveClassifier = null
-    from rootProject.file("LICENSE")
-}
-
-configurations {
-    apiElements {
-        outgoing.artifacts.clear()
-        outgoing.artifact(shadowJar)
-    }
-    runtimeElements {
-        outgoing.artifacts.clear()
-        outgoing.artifact(shadowJar)
-    }
-}
+test { useJUnitPlatform() }
