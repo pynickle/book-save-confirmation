@@ -1,6 +1,6 @@
 {
   "branches": [
-    "mc-26.1.2"
+    "mc-1.21.1"
   ],
   "plugins": [
     [
@@ -111,10 +111,10 @@
       "semantic-release-minecraft",
       {
         "game_versions": [
-          "26.1.2"
+          "1.21.1"
         ],
         "mod_loaders": "${ loader }",
-        "display_name": "[${ name } 26.1.2] ${ nextRelease.version }",
+        "display_name": "[${ name } 1.21.1] ${ nextRelease.version }",
         "glob": "${ loader }/build/libs/book_save_confirmation-${ nextRelease.version }.jar",
         "strategies": [
           {
@@ -128,13 +128,13 @@
         ],
         "curseforge": {
           "project_id": "1507234",
-          "java_versions": 25,
+          "java_versions": 21,
           "environments": "client"
         },
         "modrinth": {
           "project_id": "R23gn1yi",
           "environment": "client_only",
-          "version_number": "${ nextRelease.version }+mc26.1.2-${ loader }"
+          "version_number": "${ nextRelease.version }+mc1.21.1-${ loader }"
         }
       }
     ]

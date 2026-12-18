@@ -1,12 +1,12 @@
 plugins {
-    id 'dev.architectury.loom-no-remap' version '1.17.495' apply false
-    id 'architectury-plugin' version '3.5.170'
+    id 'dev.architectury.loom' version '1.13.469' apply false
+    id 'architectury-plugin' version '3.4.164'
 }
 
 architectury { minecraft = project.minecraft_version }
 
 subprojects {
-    apply plugin: 'dev.architectury.loom-no-remap'
+    apply plugin: 'dev.architectury.loom'
     apply plugin: 'architectury-plugin'
 
     group = rootProject.maven_group
@@ -14,17 +14,18 @@ subprojects {
     base.archivesName = rootProject.mod_id
 
     dependencies {
-        minecraft "com.mojang:minecraft:$rootProject.minecraft_version"
+        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+        mappings loom.officialMojangMappings()
     }
 
     java {
-        toolchain.languageVersion = JavaLanguageVersion.of(25)
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
         withSourcesJar()
     }
 
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
-        options.release = 25
+        options.release = 21
     }
 }
 
@@ -37,7 +38,7 @@ configure([project(':fabric'), project(':neoforge')]) {
     }
 
     dependencies {
-        common(project(path: ':common')) { transitive = false }
+        common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     }
 
     processResources {
