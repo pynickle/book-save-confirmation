@@ -1,3 +1,13 @@
+## [3.0.0](https://github.com/pynickle/book-save-confirmation/compare/v2.0.0...v3.0.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* Book Save Confirmation now targets Minecraft 26.4.1 (supporting 26.4 and 26.4.1) and replaces the 1.21.1 build.
+
+### ✨ Features
+
+* support book save confirmation on Minecraft 26.4.1 for Fabric and NeoForge ([6518c1c](https://github.com/pynickle/book-save-confirmation/commit/6518c1c029622f5545b7d01dceef5137a7be8c0a))
+
 ## [2.0.0](https://github.com/pynickle/book-save-confirmation/compare/v1.1.0...v2.0.0) (2026-12-18)
 
 ### ⚠ BREAKING CHANGES
